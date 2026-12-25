@@ -1,0 +1,14 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Diagnosi</title>
+<body style="font:18px sans-serif;padding:16px;word-break:break-word">
+<pre id="o" style="white-space:pre-wrap">Provo l'accesso...</pre>
+<script src="config.js"></script>
+<script type="module">
+const o=document.getElementById('o');
+try{
+  const A=await import('https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js'), U=await import('https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js');
+  const app=A.initializeApp(window.TOMBOLA_CONFIG.firebase);
+  await U.signInAnonymously(U.getAuth(app));
+  o.textContent='OK: accesso riuscito';
+}catch(e){ o.textContent='ERRORE\n'+(e.code||e.name)+'\n'+e.message; }
+</script>
